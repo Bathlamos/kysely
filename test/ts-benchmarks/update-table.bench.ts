@@ -16,7 +16,7 @@ bench('kysely.updateTable(table)', () => {
 bench('kysely.updateTable(~table)', () => {
   // @ts-expect-error
   return kysely.updateTable('my_table2')
-}).types([14592, 'instantiations'])
+}).types([694, 'instantiations'])
 
 bench('kysely.updateTable(table as alias)', () => {
   return kysely.updateTable('my_table as mt')
@@ -29,7 +29,7 @@ bench('kysely.updateTable([table])', () => {
 bench('kysely.updateTable([~table])', () => {
   // @ts-expect-error
   return kysely.updateTable(['my_table2'])
-}).types([14644, 'instantiations'])
+}).types([742, 'instantiations'])
 
 bench('kysely.updateTable([table as alias])', () => {
   return kysely.updateTable(['my_table as mt'])
@@ -48,7 +48,7 @@ bench('kysely.updateTable([table, ~table])', () => {
     // @ts-expect-error
     'table_000a8a0cb7f265a624c851d3e7f8b9462',
   ])
-}).types([14650, 'instantiations'])
+}).types([745, 'instantiations'])
 
 bench('kysely.updateTable([table as alias, table as alias])', () => {
   return kysely.updateTable([

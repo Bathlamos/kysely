@@ -173,6 +173,20 @@ export class QueryCreator<DB> {
     from: TE,
   ): SelectFrom<DB, never, TE>
 
+  /**
+   * `ReturnType` and `Parameters` of an overloaded method resolve against its
+   * last signature. Without this one they resolve against the generic overload
+   * above, which erases `TE` to its constraint - the whole table-expression
+   * union - and evaluates `SelectFrom` at it. That distributes per union member and
+   * can exhaust the instantiation limiter on a large schema, which is what
+   * `vi.mocked(db.selectFrom).mockReturnValue(...)` needs to compute.
+   *
+   * Valid calls never reach this signature; the typed overloads match first.
+   */
+  selectFrom(
+    from: TableExpressionOrList<DB, never>,
+  ): SelectQueryBuilder<any, any, unknown>
+
   selectFrom<TE extends TableExpressionOrList<DB, never>>(
     from: TE,
   ): SelectFrom<DB, never, TE> {
@@ -417,6 +431,20 @@ export class QueryCreator<DB> {
     from: TE,
   ): DeleteFrom<DB, TE>
 
+  /**
+   * `ReturnType` and `Parameters` of an overloaded method resolve against its
+   * last signature. Without this one they resolve against the generic overload
+   * above, which erases `TE` to its constraint - the whole table-expression
+   * union - and evaluates `DeleteFrom` at it. That distributes per union member and
+   * can exhaust the instantiation limiter on a large schema, which is what
+   * `vi.mocked(db.deleteFrom).mockReturnValue(...)` needs to compute.
+   *
+   * Valid calls never reach this signature; the typed overloads match first.
+   */
+  deleteFrom(
+    from: TableExpressionOrList<DB, never>,
+  ): DeleteQueryBuilder<any, any, DeleteResult>
+
   deleteFrom<TE extends TableExpressionOrList<DB, never>>(
     from: TE,
   ): DeleteFrom<DB, TE> {
@@ -462,6 +490,20 @@ export class QueryCreator<DB> {
   updateTable<TE extends TableExpressionOrList<DB, never>>(
     tables: TE,
   ): UpdateTable<DB, TE>
+
+  /**
+   * `ReturnType` and `Parameters` of an overloaded method resolve against its
+   * last signature. Without this one they resolve against the generic overload
+   * above, which erases `TE` to its constraint - the whole table-expression
+   * union - and evaluates `UpdateTable` at it. That distributes per union member and
+   * can exhaust the instantiation limiter on a large schema, which is what
+   * `vi.mocked(db.updateTable).mockReturnValue(...)` needs to compute.
+   *
+   * Valid calls never reach this signature; the typed overloads match first.
+   */
+  updateTable(
+    tables: TableExpressionOrList<DB, never>,
+  ): UpdateQueryBuilder<any, any, any, UpdateResult>
 
   updateTable<TE extends TableExpressionOrList<DB, never>>(
     tables: TE,
